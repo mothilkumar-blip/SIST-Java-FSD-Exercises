@@ -1,10 +1,17 @@
 package com.training.userregistration.model;
 
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+@Document(collection = "users")
 public class User {
 
+    @Id
     private Long id;
     private String firstName;
     private String lastName;
+    @Indexed(unique = true)
     private String email;
     // Store only the BCrypt password hash, never the plain-text password.
     private String password;

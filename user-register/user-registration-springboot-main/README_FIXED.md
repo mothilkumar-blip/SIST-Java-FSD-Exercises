@@ -41,4 +41,4 @@ http://localhost:8080/swagger-ui/index.html
 }
 ```
 
-This learning project stores users in an in-memory ArrayList. Data is lost when the application restarts. Passwords are stored as BCrypt hashes and are not returned by the API.
+Users are stored in MongoDB in the `user_management` database and remain available after the application restarts. The default MongoDB URI is `mongodb://localhost:27017/user_management`; update `spring.data.mongodb.uri` in `src/main/resources/application.properties` to connect to another MongoDB server. Numeric user IDs are allocated through a MongoDB counter. Passwords are stored as BCrypt hashes and are not returned by the API.
